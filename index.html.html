@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mohammed Salisu Abubakar | Science Lab Technologist & ICT Enthusiast</title>
+  <!-- Google Fonts + Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f8faff 0%, #eff3fc 100%);
+      color: #1e2a3e;
+      line-height: 1.5;
+      transition: background 0.3s ease, color 0.2s ease;
+      scroll-behavior: smooth;
+    }
+
+    /* dark mode variables */
+    body.dark {
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+
+    body.dark .card,
+    body.dark .glass-card,
+    body.dark .hero,
+    body.dark .stat-card,
+    body.dark nav {
+      background: rgba(30, 41, 59, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(71, 85, 105, 0.5);
+      color: #f1f5f9;
+    }
+
+    body.dark .skill-tag,
+    body.dark .hobby-tag {
+      background: #1e293b;
+      color: #a5f3fc;
+      border-color: #334155;
+    }
+
+    body.dark .icon-bg {
+      background: #0f172a;
+    }
+
+    /* main container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    /* navigation */
+    nav {
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(20px);
+      border-radius: 3rem;
+      padding: 0.8rem 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      transition: all 0.3s;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, #2c7da0, #1f6392);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    body.dark .logo {
+      background: linear-gradient(135deg, #7bc5e8, #4ea8de);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e2a3e;
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+
+    body.dark .nav-links a {
+      color: #cbd5e6;
+    }
+
+    .nav-links a:hover {
+      color: #2c7da0;
+      transform: translateY(-2px);
+    }
+
+    .theme-toggle {
+      background: #eef2ff;
+      border: none;
+      border-radius: 3rem;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: 0.2s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    body.dark .theme-toggle {
+      background: #334155;
+      color: #ffd966;
+    }
+
+    /* cards & universal */
+    .card {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      border: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.2);
+      border-color: rgba(44, 125, 160, 0.3);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+      display: inline-block;
+      background: linear-gradient(120deg, #1e4b6e, #2c7da0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+    }
+
+    body.dark h2 {
+      background: linear-gradient(120deg, #7bc5e8, #90e0ef);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .section-title i {
+      margin-right: 10px;
+      color: #2c7da0;
+    }
+
+    /* hero section */
+    .hero {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .hero-content h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1f6392, #3b9bcf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-tagline {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #4a627a;
+      margin: 0.5rem 0 1rem;
+    }
+
+    body.dark .hero-tagline {
+      color: #b9c7da;
+    }
+
+    .contact-info-hero {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-info-hero span {
+      background: #eef2fa;
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    body.dark .contact-info-hero span {
+      background: #1e293b;
+    }
+
+    .hero-avatar {
+      background: linear-gradient(145deg, #cbe6fe, #e0f0ff);
+      border-radius: 3rem;
+      padding: 1rem;
+      font-size: 4rem;
+      text-align: center;
+      width: 130px;
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      transition: 0.2s;
+    }
+
+    /* grid for info */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .detail-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .detail-item i {
+      width: 32px;
+      height: 32px;
+      background: #eef2ff;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #2c7da0;
+    }
+
+    .skill-tag, .hobby-tag {
+      display: inline-block;
+      background: #eef2ff;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin: 0.3rem;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .skill-tag:hover, .hobby-tag:hover {
+      background: #2c7da0;
+      color: white;
+      transform: scale(1.05);
+      border-color: white;
+      box-shadow: 0 6px 12px rgba(44,125,160,0.3);
+    }
+
+    .timeline-item {
+      border-left: 3px solid #2c7da0;
+      padding-left: 1.2rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .timeline-item h4 {
+      font-weight: 700;
+    }
+
+    .btn-ref {
+      background: #2c7da0;
+      border: none;
+      padding: 0.7rem 1.6rem;
+      border-radius: 40px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.8rem;
+    }
+
+    .btn-ref:hover {
+      background: #1f6392;
+      transform: scale(1.02);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .container {
+        padding: 1rem;
+      }
+      .hero-content h1 {
+        font-size: 1.9rem;
+      }
+      .card {
+        padding: 1.2rem;
+      }
+      .nav-links {
+        gap: 1rem;
+      }
+    }
+
+    /* animations */
+    @keyframes fadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card, .hero, nav {
+      animation: fadeUp 0.6s ease backwards;
+    }
+    .card:nth-child(1) { animation-delay: 0.05s; }
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.15s; }
+    .card:nth-child(4) { animation-delay: 0.2s; }
+    .card:nth-child(5) { animation-delay: 0.25s; }
+
+    /* scroll to top button */
+    .scroll-top {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #2c7da0;
+      color: white;
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: 0.2s;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      z-index: 99;
+      border: none;
+    }
+    .scroll-top.show {
+      opacity: 1;
+    }
+    .scroll-top:hover {
+      background: #135b7a;
+      transform: scale(1.07);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Navigation -->
+  <nav>
+    <div class="logo"><i class="fas fa-flask"></i> MSA · LabTech+ICT</div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#personal">Profile</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="theme-toggle" id="darkModeToggle" aria-label="Dark mode"><i class="fas fa-moon"></i> <span style="font-size:0.8rem;">Dark</span></button>
+  </nav>
+
+  <!-- Hero Section (Home) -->
+  <section id="home">
+    <div class="hero">
+      <div class="hero-content">
+        <h1>Mohammed Salisu Abubakar</h1>
+        <div class="hero-tagline">
+          <i class="fas fa-microscope"></i> Science Laboratory Technologist | <i class="fas fa-laptop-code"></i> ICT Specialist
+        </div>
+        <p>Driven by innovation, precision in the lab, and excellence in digital transformation.</p>
+        <div class="contact-info-hero">
+          <span><i class="fas fa-phone-alt"></i> +2348163641164</span>
+          <span><i class="fas fa-envelope"></i> mohammedsalisuabubakar26@gmail.com</span>
+          <span><i class="fas fa-map-marker-alt"></i> Potiskum, Yobe State, Nigeria</span>
+        </div>
+      </div>
+      <div class="hero-avatar">
+        <i class="fas fa-user-astronaut fa-3x" style="color:#2c7da0;"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personal + Ambition combined -->
+  <section id="personal">
+    <div class="card">
+      <h2><i class="fas fa-user-circle"></i> Personal Details & Ambition</h2>
+      <div class="info-grid" style="margin-bottom: 1.5rem;">
+        <div class="detail-item"><i class="fas fa-flag"></i> <strong>Nationality:</strong> Nigerian</div>
+        <div class="detail-item"><i class="fas fa-calendar-alt"></i> <strong>DOB:</strong> 27th May 2002</div>
+        <div class="detail-item"><i class="fas fa-map-pin"></i> <strong>State of Origin:</strong> Yobe / Potiskum LGA</div>
+        <div class="detail-item"><i class="fas fa-venus-mars"></i> <strong>Sex:</strong> Male</div>
+        <div class="detail-item"><i class="fas fa-heart"></i> <strong>Marital Status:</strong> Single</div>
+        <div class="detail-item"><i class="fas fa-language"></i> <strong>Languages:</strong> English, Hausa</div>
+      </div>
+      <div style="background: #eef4ff; border-radius: 1.2rem; padding: 1.2rem; margin-top: 0.5rem;">
+        <i class="fas fa-bullseye" style="color:#2c7da0; font-size: 1.6rem; margin-right: 10px;"></i>
+        <strong style="font-size: 1.1rem;">AMBITION</strong>
+        <p style="margin-top: 10px;">To contribute immensely with works and ideas in making the institution achieve its goals. Ensure enormous performance for effectiveness and efficiency of service in the organization and build a successful career in science and technology while contributing to organizational growth through my knowledge and skills in laboratory science, research and ICT.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & Qualifications + Schools attended -->
+  <section id="education">
+    <div class="card">
+      <h2><i class="fas fa-graduation-cap"></i> Education & Qualifications</h2>
+      <div class="info-grid" style="margin-bottom: 1rem;">
+        <div class="timeline-item"><h4><i class="fas fa-trophy"></i> Higher National Diploma (HND)</h4><p>Science Laboratory Technology, The Federal Polytechnic Damaturu (2019-2023)</p></div>
+        <div class="timeline-item"><h4><i class="fas fa-diploma"></i> National Diploma (ND)</h4><p>Science Laboratory Technology, The Federal Polytechnic Damaturu</p></div>
+        <div class="timeline-item"><h4><i class="fas fa-school"></i> Senior Secondary Cert.</h4><p>Chiroma Ibrahim Islamiyya Secondary School (2017-2019)</p></div>
+        <div class="timeline-item"><h4><i class="fas fa-child"></i> Junior Secondary & Primary</h4><p>Junior Secondary School Certificate & Primary School Leaving Certificate (Central Primary School Potiskum 2008-2013)</p></div>
+      </div>
+      <hr style="margin: 1rem 0; opacity:0.3;">
+      <h3 style="margin-bottom: 0.8rem;"><i class="fas fa-building-columns"></i> Schools Attended</h3>
+      <ul style="list-style-type: none; padding-left: 0.5rem;">
+        <li><i class="fas fa-check-circle" style="color:#2c7da0;"></i> The Federal Polytechnic Damaturu (2019-2023)</li>
+        <li><i class="fas fa-check-circle" style="color:#2c7da0;"></i> Chiroma Ibrahim Islamiyya Secondary School (2017-2019)</li>
+        <li><i class="fas fa-check-circle" style="color:#2c7da0;"></i> Central Primary School Potiskum (2008-2013)</li>
+      </ul>
+      <div style="margin-top: 1rem; background: #f0f6fe; border-radius: 1rem; padding: 0.8rem 1rem;">
+        <i class="fas fa-certificate"></i> <strong>Professional Certificates:</strong> National Youth Service Corp (NYSC) Certificate, ICT Proficiency & Advanced Digital Skills
+      </div>
+    </div>
+  </section>
+
+  <!-- Work Experience & Skills -->
+  <section id="skills">
+    <div class="card">
+      <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+      <div style="background: #fafcff; border-radius: 1rem; padding: 1rem;">
+        <div class="detail-item" style="margin-bottom: 0.8rem;"><i class="fas fa-microscope"></i> <strong>Laboratory Assistance</strong></div>
+        <p>Assisted in handling laboratory equipment, preparing experiments and maintaining accurate records. Ensured safety protocols, sample analysis, and collaboration with research teams to enhance data integrity.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i class="fas fa-cogs"></i> Technical & Soft Skills</h2>
+      <div style="margin-bottom: 1rem;">
+        <div class="skill-tag"><i class="fas fa-flask"></i> Laboratory Technique</div>
+        <div class="skill-tag"><i class="fas fa-chart-line"></i> Research & Documentation</div>
+        <div class="skill-tag"><i class="fas fa-globe"></i> ICT & Digital Tools</div>
+        <div class="skill-tag"><i class="fas fa-users"></i> Team Work & Collaboration</div>
+        <div class="skill-tag"><i class="fas fa-comments"></i> Good Communication</div>
+        <div class="skill-tag"><i class="fas fa-database"></i> Data Management</div>
+        <div class="skill-tag"><i class="fas fa-chart-simple"></i> Analytical Thinking</div>
+      </div>
+      <h3 style="margin-top: 1rem;"><i class="fas fa-heart"></i> Hobbies & Passion</h3>
+      <div>
+        <span class="hobby-tag"><i class="fas fa-book-open"></i> Reading</span>
+        <span class="hobby-tag"><i class="fas fa-plane"></i> Travelling</span>
+        <span class="hobby-tag"><i class="fas fa-vial"></i> Making Experiments</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Extra certificate and honours (NYSC highlighted) -->
+  <div class="card">
+    <h2><i class="fas fa-award"></i> Milestones & Recognition</h2>
+    <div class="info-grid">
+      <div class="detail-item"><i class="fas fa-id-card"></i> <strong>NYSC Certificate</strong> – Service to the Nation</div>
+      <div class="detail-item"><i class="fas fa-laptop"></i> <strong>ICT & Innovation</strong> – Advanced proficiency in modern tech solutions</div>
+      <div class="detail-item"><i class="fas fa-chalkboard-user"></i> <strong>Laboratory Best Practices</strong> – Certified practical exposure</div>
+    </div>
+    <p style="margin-top: 0.8rem;"><i class="fas fa-quote-left"></i> Dedicated to continuous learning and impactful research contributions.</p>
+  </div>
+
+  <!-- Referees + contact section -->
+  <section id="contact">
+    <div class="card">
+      <h2><i class="fas fa-address-card"></i> Referees & Professional Contact</h2>
+      <p><strong>Referees:</strong> Available upon request — professional references from academic supervisors and industry mentors can be provided.</p>
+      <button class="btn-ref" id="refereeBtn"><i class="fas fa-envelope-open-text"></i> Request Referee Details</button>
+      <div style="margin-top: 1.5rem;">
+        <div class="detail-item"><i class="fas fa-home"></i> <strong>Address:</strong> House No: 2 Moi danal Way, Potiskum, Yobe State, Nigeria.</div>
+        <div class="detail-item"><i class="fas fa-phone"></i> <strong>Phone:</strong> +2348163641164</div>
+        <div class="detail-item"><i class="fas fa-envelope"></i> <strong>Email:</strong> mohammedsalisuabubakar26@gmail.com</div>
+      </div>
+      <div style="margin-top: 1rem; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="mailto:mohammedsalisuabubakar26@gmail.com" style="text-decoration: none; background:#2c7da0; color:white; padding:0.5rem 1.2rem; border-radius: 40px;"><i class="fas fa-paper-plane"></i> Send Email</a>
+        <a href="tel:+2348163641164" style="text-decoration: none; background: #334155; color:white; padding:0.5rem 1.2rem; border-radius: 40px;"><i class="fas fa-phone-alt"></i> Call Now</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><i class="far fa-copyright"></i> 2026 Mohammed Salisu Abubakar — Science & Technology Portfolio | Designed with <i class="fas fa-heart" style="color:#e65c5c;"></i> and innovation</p>
+  </footer>
+</div>
+
+<!-- scroll to top button -->
+<button class="scroll-top" id="scrollTopBtn"><i class="fas fa-arrow-up"></i></button>
+
+<script>
+  // Dark mode toggle
+  const toggleBtn = document.getElementById('darkModeToggle');
+  const body = document.body;
+  const storedTheme = localStorage.getItem('theme');
+  if (storedTheme === 'dark') {
+    body.classList.add('dark');
+    toggleBtn.innerHTML = '<i class="fas fa-sun"></i> <span style="font-size:0.8rem;">Light</span>';
+  } else {
+    toggleBtn.innerHTML = '<i class="fas fa-moon"></i> <span style="font-size:0.8rem;">Dark</span>';
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    body.classList.toggle('dark');
+    if (body.classList.contains('dark')) {
+      localStorage.setItem('theme', 'dark');
+      toggleBtn.innerHTML = '<i class="fas fa-sun"></i> <span style="font-size:0.8rem;">Light</span>';
+    } else {
+      localStorage.setItem('theme', 'light');
+      toggleBtn.innerHTML = '<i class="fas fa-moon"></i> <span style="font-size:0.8rem;">Dark</span>';
+    }
+  });
+
+  // Referee button animation / alert
+  const refereeBtn = document.getElementById('refereeBtn');
+  refereeBtn.addEventListener('click', () => {
+    const msg = "📄 Professional references (academic & industrial) are available. Please contact via email: mohammedsalisuabubakar26@gmail.com or call +2348163641164 for detailed referee list.";
+    alert(msg);
+    // ripple effect simulation: optional
+    refereeBtn.style.transform = "scale(0.98)";
+    setTimeout(() => { refereeBtn.style.transform = ""; }, 150);
+  });
+
+  // Scroll to top button functionality
+  const scrollBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      scrollBtn.classList.add('show');
+    } else {
+      scrollBtn.classList.remove('show');
+    }
+  });
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Smooth navigation for anchor links
+  document.querySelectorAll('.nav-links a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href').substring(1);
+      const targetElement = document.getElementById(targetId);
+      if (targetElement) {
+        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (targetId === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Small interactive hover effects for skill tags - no extra code needed, pure css
+  // Additional micro interaction: add floating effect on cards delay animation already
+  console.log("Portfolio ready – animated and interactive");
+</script>
+
+</body>
+</html>
